@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#10182c">
+<meta name="description" content="Mr Rifat AI - Your Personal AI Assistant">
+<link rel="manifest" href="./manifest.json">
 <title>Mr Rifat AI</title>
 
 <style>
@@ -119,10 +121,10 @@ function answer(text){
  if(q.includes("তোমার নাম") || q.includes("your name"))
   return "আমার নাম Mr Rifat AI।";
  if(q.includes("ইমেইল") || q.includes("email"))
-  return "আমি তোমার জন্য ইমেইলের খসড়া তৈরি করতে পারব। পরবর্তী ভার্সনে AI Engine যুক্ত হবে।";
+  return "আমি তোমার জন্য ইমেইলের খসড়া তৈরি করতে পারব।";
  if(q.includes("বাংলা") || q.includes("bangla"))
   return "আমি বাংলায় উত্তর দেওয়ার জন্য প্রস্তুত।";
- return "তোমার প্রশ্ন পেয়েছি। এটি এখন Offline Demo Mode। পরবর্তী ধাপে আসল Offline AI এবং Online AI Engine যুক্ত করব।";
+ return "তোমার প্রশ্ন পেয়েছি। এটি এখন Offline Demo Mode।";
 }
 
 function sendMessage(){
@@ -172,12 +174,14 @@ function clearChat(){
 }
 
 loadHistory();
-</script>if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error => console.log("SW Error:", error));
-  });
+
+// Service Worker Registration
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => {
+  navigator.serviceWorker.register("./sw.js")
+   .catch(error => console.log("SW Error:",error));
+ });
 }
+</script>
 </body>
 </html>
-
